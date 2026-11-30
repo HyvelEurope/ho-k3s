@@ -21,6 +21,21 @@ spec:
 
     # HTTPS
     ## Public
+    - name: https-pve
+      protocol: HTTPS
+      port: 443
+      hostname: pve.hyvel.eu
+      allowedRoutes:
+        namespaces:
+          from: pve
+        kinds:
+          - kind: HTTPRoute
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - kind: Secret
+            name: wildcard-hyvel-certificate-secret
+
     - name: https-vw
       protocol: HTTPS
       port: 443
@@ -156,7 +171,7 @@ spec:
         certificateRefs:
           - kind: Secret
             name: wildcard-ho-hyvel-certificate-secret
-    
+
     # TLS
     - name: tls-tproxy
       protocol: TLS
