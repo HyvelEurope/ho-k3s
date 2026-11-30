@@ -8,4 +8,5 @@ resources:
   - service-app.yaml
   - ingress-app.yaml
   - cron-ipu.yaml
-  - secret-ipu.yaml 
+  - secret-ipu.yaml
+  - route-app.yaml 
