@@ -18,7 +18,7 @@ spec:
         name: k8up-yint-minio
         key: minio-password
   backup:
-    schedule: '0 3 */5 * *'
+    schedule: '0 1 */5 * *'
     failedJobsHistoryLimit: 3
     successfulJobsHistoryLimit: 2
   prune:
