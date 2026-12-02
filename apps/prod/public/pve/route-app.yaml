@@ -9,7 +9,7 @@ spec:
       namespace: istio
       sectionName: http
   hostnames:
-    - "pve.hyvel.eu"
+    - pve.hyvel.eu
   rules:
     - filters:
         - type: RequestRedirect
@@ -30,7 +30,7 @@ spec:
       namespace: istio
       sectionName: https-pve
   hostnames:
-    - "pve.hyvel.eu"
+    - pve.hyvel.eu
   rules:
     - backendRefs:
         - group: networking.istio.io

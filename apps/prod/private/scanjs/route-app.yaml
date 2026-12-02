@@ -9,7 +9,7 @@ spec:
       namespace: istio
       sectionName: http
   hostnames:
-    - "scan.ho.hyvel.eu"
+    - scan.ho.hyvel.eu
   rules:
     - filters:
         - type: RequestRedirect
@@ -29,7 +29,7 @@ spec:
       namespace: istio
       sectionName: https-scan
   hostnames:
-    - "scan.ho.hyvel.eu"
+    - scan.ho.hyvel.eu
   rules:
     - backendRefs:
         - name: app

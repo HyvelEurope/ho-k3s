@@ -21,6 +21,24 @@ spec:
 
     # HTTPS
     ## Public
+    - name: https-echo
+      protocol: HTTPS
+      port: 443
+      hostname: echo.hyvel.eu
+      allowedRoutes:
+        namespaces:
+          from: Selector
+          selector:
+            matchLabels:
+              kubernetes.io/metadata.name: echo
+        kinds:
+          - kind: HTTPRoute
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - kind: Secret
+            name: wildcard-hyvel-certificate-secret
+
     - name: https-xray-origin
       protocol: HTTPS
       port: 443

@@ -9,7 +9,7 @@ spec:
       namespace: istio
       sectionName: http
   hostnames:
-    - "vault.hyvel.eu"
+    - vault.hyvel.eu
   rules:
     - filters:
         - type: RequestRedirect
@@ -29,7 +29,7 @@ spec:
       namespace: istio
       sectionName: https-vw
   hostnames:
-    - "vault.hyvel.eu"
+    - vault.hyvel.eu
   rules:
     - backendRefs:
         - name: app

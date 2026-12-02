@@ -9,7 +9,7 @@ spec:
       namespace: istio
       sectionName: http
   hostnames:
-    - "auth.hyvel.eu"
+    - auth.hyvel.eu
   rules:
     - filters:
         - type: RequestRedirect
@@ -29,7 +29,7 @@ spec:
       namespace: istio
       sectionName: https-authelia
   hostnames:
-    - "auth.hyvel.eu"
+    - auth.hyvel.eu
   rules:
     - backendRefs:
         - name: app

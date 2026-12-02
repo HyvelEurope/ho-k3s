@@ -9,7 +9,7 @@ spec:
       namespace: istio
       sectionName: http
   hostnames:
-    - "imch.hyvel.eu"
+    - imch.hyvel.eu
   rules:
     - filters:
         - type: RequestRedirect
@@ -29,7 +29,7 @@ spec:
       namespace: istio
       sectionName: https-immich
   hostnames:
-    - "imch.hyvel.eu"
+    - imch.hyvel.eu
   rules:
     - backendRefs:
         - name: app

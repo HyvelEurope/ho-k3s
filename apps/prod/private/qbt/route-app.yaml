@@ -9,7 +9,7 @@ spec:
       namespace: istio
       sectionName: http
   hostnames:
-    - "qbt.ho.hyvel.eu"
+    - qbt.ho.hyvel.eu
   rules:
     - filters:
         - type: RequestRedirect
@@ -29,7 +29,7 @@ spec:
       namespace: istio
       sectionName: https-qbt
   hostnames:
-    - "qbt.ho.hyvel.eu"
+    - qbt.ho.hyvel.eu
   rules:
     - backendRefs:
         - name: app

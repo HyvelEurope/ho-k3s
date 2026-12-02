@@ -9,7 +9,7 @@ spec:
       namespace: istio
       sectionName: http
   hostnames:
-    - "ts.ho.hyvel.eu"
+    - ts.ho.hyvel.eu
   rules:
     - filters:
         - type: RequestRedirect
@@ -29,7 +29,7 @@ spec:
       namespace: istio
       sectionName: https-ts
   hostnames:
-    - "ts.ho.hyvel.eu"
+    - ts.ho.hyvel.eu
   rules:
     - backendRefs:
         - name: app

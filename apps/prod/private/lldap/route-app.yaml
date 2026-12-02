@@ -9,7 +9,7 @@ spec:
       namespace: istio
       sectionName: http
   hostnames:
-    - "ldap.ho.hyvel.eu"
+    - ldap.ho.hyvel.eu
   rules:
     - filters:
         - type: RequestRedirect
@@ -29,7 +29,7 @@ spec:
       namespace: istio
       sectionName: https-ldap
   hostnames:
-    - "ldap.ho.hyvel.eu"
+    - ldap.ho.hyvel.eu
   rules:
     - backendRefs:
         - name: app
