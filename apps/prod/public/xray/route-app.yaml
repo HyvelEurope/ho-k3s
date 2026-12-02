@@ -24,7 +24,6 @@ spec:
             statusCode: 302
 
 ---
-
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
@@ -53,7 +52,6 @@ spec:
             statusCode: 302
 
 ---
-
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
@@ -78,7 +76,6 @@ spec:
             statusCode: 302
 
 ---
-
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
@@ -99,7 +96,7 @@ spec:
       filters:
         - type: ResponseHeaderModifier
           responseHeaderModifier:
-            set:
+            add:
               - name: Strict-Transport-Security
                 value: "max-age=63072000; includeSubDomains; preload"
               - name: X-Frame-Options
@@ -111,14 +108,12 @@ spec:
               - name: Permissions-Policy
                 value: "camera=(), microphone=(), geolocation=()"
             remove:
-              - server
               - alt-svc
       backendRefs:
         - name: app
           port: 8000
 
 ---
-
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
@@ -139,7 +134,7 @@ spec:
       filters:
         - type: ResponseHeaderModifier
           responseHeaderModifier:
-            set:
+            add:
               - name: Strict-Transport-Security
                 value: "max-age=63072000; includeSubDomains; preload"
               - name: X-Frame-Options
@@ -150,14 +145,11 @@ spec:
                 value: strict-origin-when-cross-origin
               - name: Permissions-Policy
                 value: "camera=(), microphone=(), geolocation=()"
-            remove:
-              - server
       backendRefs:
         - name: app
           port: 8000
 
 ---
-
 apiVersion: networking.istio.io/v1
 kind: DestinationRule
 metadata:

@@ -1,7 +1,7 @@
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
-  name: app-plain
+  name: ingress-plain
   namespace: pve
 spec:
   parentRefs:
@@ -11,11 +11,7 @@ spec:
   hostnames:
     - "pve.hyvel.eu"
   rules:
-    - matches:
-        - path:
-            type: PathPrefix
-            value: /
-      filters:
+    - filters:
         - type: RequestRedirect
           requestRedirect:
             scheme: https
@@ -26,7 +22,7 @@ spec:
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
-  name: app-secure
+  name: ingress
   namespace: pve
 spec:
   parentRefs:
@@ -36,11 +32,7 @@ spec:
   hostnames:
     - "pve.hyvel.eu"
   rules:
-    - matches:
-        - path:
-            type: PathPrefix
-            value: /
-      backendRefs:
+    - backendRefs:
         - group: networking.istio.io
           kind: Hostname
           name: pve.ho.hyvel.eu
@@ -59,4 +51,3 @@ spec:
                 value: "strict-origin-when-cross-origin"
               - name: Permissions-Policy
                 value: "camera=(), microphone=(), geolocation=()"
-            remove: ["x-powered-by"]

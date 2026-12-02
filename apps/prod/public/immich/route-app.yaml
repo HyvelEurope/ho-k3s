@@ -1,7 +1,7 @@
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
-  name: app-plain
+  name: ingress-plain
   namespace: immich
 spec:
   parentRefs:
@@ -11,22 +11,17 @@ spec:
   hostnames:
     - "imch.hyvel.eu"
   rules:
-    - matches:
-      - path:
-          type: PathPrefix
-          value: /
-      filters:
+    - filters:
         - type: RequestRedirect
           requestRedirect:
             scheme: https
             statusCode: 301
 
 ---
-
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
-  name: app-secure
+  name: ingress
   namespace: immich
 spec:
   parentRefs:
@@ -36,11 +31,7 @@ spec:
   hostnames:
     - "imch.hyvel.eu"
   rules:
-    - matches:
-      - path:
-          type: PathPrefix
-          value: /
-      backendRefs:
+    - backendRefs:
         - name: app
           port: 7571
       filters:
@@ -57,4 +48,3 @@ spec:
                 value: "strict-origin-when-cross-origin"
               - name: Permissions-Policy
                 value: "camera=(), microphone=(), geolocation=()"
-            remove: [ "x-powered-by" ]
