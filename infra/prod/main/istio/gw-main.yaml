@@ -21,13 +21,70 @@ spec:
 
     # HTTPS
     ## Public
+    - name: https-xray-origin
+      protocol: HTTPS
+      port: 443
+      hostname: origin.hyvel.eu
+      allowedRoutes:
+        namespaces:
+          from: Selector
+          selector:
+            matchLabels:
+              kubernetes.io/metadata.name: xray
+        kinds:
+          - kind: HTTPRoute
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - kind: Secret
+            name: wildcard-hyvel-certificate-secret
+
+    - name: https-xray-core
+      protocol: HTTPS
+      port: 443
+      hostname: core.hyvel.eu
+      allowedRoutes:
+        namespaces:
+          from: Selector
+          selector:
+            matchLabels:
+              kubernetes.io/metadata.name: xray
+        kinds:
+          - kind: HTTPRoute
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - kind: Secret
+            name: wildcard-hyvel-certificate-secret
+
+    - name: https-xray-account
+      protocol: HTTPS
+      port: 443
+      hostname: account.hyvel.eu
+      allowedRoutes:
+        namespaces:
+          from: Selector
+          selector:
+            matchLabels:
+              kubernetes.io/metadata.name: xray
+        kinds:
+          - kind: HTTPRoute
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - kind: Secret
+            name: wildcard-hyvel-certificate-secret
+
     - name: https-pve
       protocol: HTTPS
       port: 443
       hostname: pve.hyvel.eu
       allowedRoutes:
         namespaces:
-          from: pve
+          from: Selector
+          selector:
+            matchLabels:
+              kubernetes.io/metadata.name: pve
         kinds:
           - kind: HTTPRoute
       tls:
@@ -42,7 +99,10 @@ spec:
       hostname: vault.hyvel.eu
       allowedRoutes:
         namespaces:
-          from: vw
+          from: Selector
+          selector:
+            matchLabels:
+              kubernetes.io/metadata.name: vw
         kinds:
           - kind: HTTPRoute
       tls:
@@ -57,7 +117,10 @@ spec:
       hostname: hyvel.eu
       allowedRoutes:
         namespaces:
-          from: hyvel
+          from: Selector
+          selector:
+            matchLabels:
+              kubernetes.io/metadata.name: hyvel
         kinds:
           - kind: HTTPRoute
       tls:
@@ -72,7 +135,10 @@ spec:
       hostname: imch.hyvel.eu
       allowedRoutes:
         namespaces:
-          from: immich
+          from: Selector
+          selector:
+            matchLabels:
+              kubernetes.io/metadata.name: immich
         kinds:
           - kind: HTTPRoute
       tls:
@@ -87,7 +153,10 @@ spec:
       hostname: auth.hyvel.eu
       allowedRoutes:
         namespaces:
-          from: authelia
+          from: Selector
+          selector:
+            matchLabels:
+              kubernetes.io/metadata.name: authelia
         kinds:
           - kind: HTTPRoute
       tls:
@@ -102,7 +171,10 @@ spec:
       hostname: cache.hyvel.eu
       allowedRoutes:
         namespaces:
-          from: tproxy
+          from: Selector
+          selector:
+            matchLabels:
+              kubernetes.io/metadata.name: tproxy
         kinds:
           - kind: HTTPRoute
       tls:
@@ -118,7 +190,10 @@ spec:
       hostname: ldap.ho.hyvel.eu
       allowedRoutes:
         namespaces:
-          from: lldap
+          from: Selector
+          selector:
+            matchLabels:
+              kubernetes.io/metadata.name: lldap
         kinds:
           - kind: HTTPRoute
       tls:
@@ -133,7 +208,10 @@ spec:
       hostname: qbt.ho.hyvel.eu
       allowedRoutes:
         namespaces:
-          from: qbt
+          from: Selector
+          selector:
+            matchLabels:
+              kubernetes.io/metadata.name: qbt
         kinds:
           - kind: HTTPRoute
       tls:
@@ -148,7 +226,10 @@ spec:
       hostname: ts.ho.hyvel.eu
       allowedRoutes:
         namespaces:
-          from: ts
+          from: Selector
+          selector:
+            matchLabels:
+              kubernetes.io/metadata.name: ts
         kinds:
           - kind: HTTPRoute
       tls:
@@ -163,7 +244,10 @@ spec:
       hostname: scan.ho.hyvel.eu
       allowedRoutes:
         namespaces:
-          from: scanjs
+          from: Selector
+          selector:
+            matchLabels:
+              kubernetes.io/metadata.name: scanjs
         kinds:
           - kind: HTTPRoute
       tls:
@@ -179,7 +263,10 @@ spec:
       hostname: repository.su
       allowedRoutes:
         namespaces:
-          from: tproxy
+          from: Selector
+          selector:
+            matchLabels:
+              kubernetes.io/metadata.name: tproxy
         kinds:
           - kind: TLSRoute
       tls:

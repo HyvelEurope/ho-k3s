@@ -1,0 +1,174 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: ingress-plain
+  namespace: xray
+spec:
+  parentRefs:
+    - name: main
+      namespace: istio
+      sectionName: http
+  hostnames:
+    - origin.hyvel.eu
+    - core.hyvel.eu
+    - account.hyvel.eu
+  rules:
+    - filters:
+        - type: RequestRedirect
+          requestRedirect:
+            scheme: https
+            hostname: auth.hyvel.eu
+            path:
+              type: ReplaceFullPath
+              replaceFullPath: /
+            statusCode: 302
+
+---
+
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: hyvel-redirect-http2tls12
+  namespace: xray
+spec:
+  parentRefs:
+    - name: main
+      namespace: istio
+      sectionName: https-xray-origin
+    - name: main
+      namespace: istio
+      sectionName: https-xray-core
+  hostnames:
+    - origin.hyvel.eu
+    - core.hyvel.eu
+  rules:
+    - filters:
+        - type: RequestRedirect
+          requestRedirect:
+            scheme: https
+            hostname: auth.hyvel.eu
+            path:
+              type: ReplaceFullPath
+              replaceFullPath: /
+            statusCode: 302
+
+---
+
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: hyvel-redirect-tls13
+  namespace: xray
+spec:
+  parentRefs:
+    - name: main
+      namespace: istio
+      sectionName: https-xray-account
+  hostnames:
+    - account.hyvel.eu
+  rules:
+    - filters:
+        - type: RequestRedirect
+          requestRedirect:
+            scheme: https
+            hostname: auth.hyvel.eu
+            path:
+              type: ReplaceFullPath
+              replaceFullPath: /
+            statusCode: 302
+
+---
+
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: ingress-origin
+  namespace: xray
+spec:
+  parentRefs:
+    - name: main
+      namespace: istio
+      sectionName: https-xray-origin
+  hostnames:
+    - origin.hyvel.eu
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /api/v1/users
+      filters:
+        - type: ResponseHeaderModifier
+          responseHeaderModifier:
+            set:
+              - name: Strict-Transport-Security
+                value: "max-age=63072000; includeSubDomains; preload"
+              - name: X-Frame-Options
+                value: SAMEORIGIN
+              - name: X-Content-Type-Options
+                value: nosniff
+              - name: Referrer-Policy
+                value: strict-origin-when-cross-origin
+              - name: Permissions-Policy
+                value: "camera=(), microphone=(), geolocation=()"
+            remove:
+              - server
+              - alt-svc
+      backendRefs:
+        - name: app
+          port: 8000
+
+---
+
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: ingress-account
+  namespace: xray
+spec:
+  parentRefs:
+    - name: main
+      namespace: istio
+      sectionName: https-xray-account
+  hostnames:
+    - account.hyvel.eu
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /auth/user
+      filters:
+        - type: ResponseHeaderModifier
+          responseHeaderModifier:
+            set:
+              - name: Strict-Transport-Security
+                value: "max-age=63072000; includeSubDomains; preload"
+              - name: X-Frame-Options
+                value: SAMEORIGIN
+              - name: X-Content-Type-Options
+                value: nosniff
+              - name: Referrer-Policy
+                value: strict-origin-when-cross-origin
+              - name: Permissions-Policy
+                value: "camera=(), microphone=(), geolocation=()"
+            remove:
+              - server
+      backendRefs:
+        - name: app
+          port: 8000
+
+---
+
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata:
+  name: app-tls-skip-verify
+  namespace: xray
+spec:
+  host: app.xray.svc.cluster.local
+  trafficPolicy:
+    portLevelSettings:
+      - port:
+          number: 8000
+        tls:
+          mode: SIMPLE
+          insecureSkipVerify: true
