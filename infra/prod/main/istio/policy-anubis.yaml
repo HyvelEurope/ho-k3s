@@ -16,4 +16,7 @@ spec:
         - operation:
             hosts:
               - echo.hyvel.eu
+              - imch.hyvel.eu
+              - pve.hyvel.eu
+              - vault.hyvel.eu   
               - hyvel.eu

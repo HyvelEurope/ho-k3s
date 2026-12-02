@@ -9,3 +9,4 @@ resources:
   - gw-main.yaml
   - filters.yaml
   - policy-anubis.yaml
+  - policy-authelia.yaml 
