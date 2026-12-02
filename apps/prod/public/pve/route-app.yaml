@@ -28,7 +28,7 @@ spec:
   parentRefs:
     - name: main
       namespace: istio
-      sectionName: https-pve
+      sectionName: https-hyvel-wildcard
   hostnames:
     - pve.hyvel.eu
   rules:

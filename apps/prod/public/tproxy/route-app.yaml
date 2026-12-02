@@ -45,7 +45,7 @@ spec:
   parentRefs:
     - name: main
       namespace: istio
-      sectionName: https-tproxy
+      sectionName: https-hyvel-wildcard
   hostnames:
     - cache.hyvel.eu
   rules:

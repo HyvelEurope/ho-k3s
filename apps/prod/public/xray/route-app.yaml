@@ -33,10 +33,7 @@ spec:
   parentRefs:
     - name: main
       namespace: istio
-      sectionName: https-xray-origin
-    - name: main
-      namespace: istio
-      sectionName: https-xray-core
+      sectionName: https-hyvel-wildcard
   hostnames:
     - origin.hyvel.eu
     - core.hyvel.eu
@@ -61,7 +58,7 @@ spec:
   parentRefs:
     - name: main
       namespace: istio
-      sectionName: https-xray-account
+      sectionName: https-hyvel-wildcard
   hostnames:
     - account.hyvel.eu
   rules:
@@ -85,7 +82,7 @@ spec:
   parentRefs:
     - name: main
       namespace: istio
-      sectionName: https-xray-origin
+      sectionName: https-hyvel-wildcard
   hostnames:
     - origin.hyvel.eu
   rules:
@@ -123,7 +120,7 @@ spec:
   parentRefs:
     - name: main
       namespace: istio
-      sectionName: https-xray-account
+      sectionName: https-hyvel-wildcard
   hostnames:
     - account.hyvel.eu
   rules:

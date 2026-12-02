@@ -27,7 +27,7 @@ spec:
   parentRefs:
     - name: main
       namespace: istio
-      sectionName: https-ldap
+      sectionName: https-ho-hyvel-wildcard
   hostnames:
     - ldap.ho.hyvel.eu
   rules:
