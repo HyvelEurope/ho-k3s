@@ -45,7 +45,7 @@ metadata:
   namespace: hyvel
 spec:
   tls:
-    secretName: wildcard-hyvel-certificate-secret
+    secretName: apex-hyvel-certificate-secret
     domains:
       - main: hyvel.eu
   entryPoints:

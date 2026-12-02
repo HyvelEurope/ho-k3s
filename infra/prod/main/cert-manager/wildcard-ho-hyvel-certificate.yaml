@@ -10,9 +10,8 @@ spec:
     kind: ClusterIssuer
   privateKey:
     algorithm: ECDSA
-  commonName: "ho.hyvel.eu"
+  commonName: "*.hyvel.eu"
   dnsNames:
-    - "ho.hyvel.eu"
     - "*.ho.hyvel.eu"
   secretTemplate:
     annotations:

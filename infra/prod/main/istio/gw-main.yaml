@@ -21,7 +21,7 @@ spec:
 
     # HTTPS
     ## Public
-    - name: https-hyvel
+    - name: https-hyvel-apex
       protocol: HTTPS
       port: 443
       hostname: hyvel.eu
@@ -37,7 +37,7 @@ spec:
         mode: Terminate
         certificateRefs:
           - kind: Secret
-            name: wildcard-hyvel-certificate-secret
+            name: apex-hyvel-certificate-secret
 
     - name: https-hyvel-wildcard
       protocol: HTTPS
