@@ -1,0 +1,14 @@
+apiVersion: networking.istio.io/v1
+kind: ServiceEntry
+metadata:
+  name: app
+  namespace: pve
+spec:
+  hosts:
+    - pve.ho.hyvel.eu
+  location: MESH_EXTERNAL 
+  ports:
+    - number: 8006
+      name: https
+      protocol: HTTPS
+  resolution: DNS

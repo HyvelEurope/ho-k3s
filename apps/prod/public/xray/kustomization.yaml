@@ -7,3 +7,4 @@ resources:
   - service-app.yaml
   - ingress-app.yaml
   - secret-app.yaml
+  - route-app.yaml

@@ -9,3 +9,4 @@ resources:
   - service-app.yaml
   - ingress-app.yaml
   - secret-xsubs.yaml
+  - route-app.yaml 

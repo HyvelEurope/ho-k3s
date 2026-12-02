@@ -1,0 +1,53 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: ingress-plain
+  namespace: pve
+spec:
+  parentRefs:
+    - name: main
+      namespace: istio
+      sectionName: http
+  hostnames:
+    - "pve.hyvel.eu"
+  rules:
+    - filters:
+        - type: RequestRedirect
+          requestRedirect:
+            scheme: https
+            statusCode: 301
+
+---
+
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: ingress
+  namespace: pve
+spec:
+  parentRefs:
+    - name: main
+      namespace: istio
+      sectionName: https-pve
+  hostnames:
+    - "pve.hyvel.eu"
+  rules:
+    - backendRefs:
+        - group: networking.istio.io
+          kind: Hostname
+          name: pve.ho.hyvel.eu
+          port: 8006
+      filters:
+        - type: ResponseHeaderModifier
+          responseHeaderModifier:
+            add:
+              - name: Strict-Transport-Security
+                value: "max-age=63072000; includeSubDomains; preload"
+              - name: X-Frame-Options
+                value: "SAMEORIGIN"
+              - name: X-Content-Type-Options
+                value: "nosniff"
+              - name: Referrer-Policy
+                value: "strict-origin-when-cross-origin"
+              - name: Permissions-Policy
+                value: "camera=(), microphone=(), geolocation=()"
