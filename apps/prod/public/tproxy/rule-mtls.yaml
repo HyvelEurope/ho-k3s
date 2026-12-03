@@ -1,0 +1,10 @@
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata:
+  name: mtls
+  namespace: tproxy
+spec:
+  host: app.tproxy.svc.cluster.local
+  trafficPolicy:
+    tls:
+      mode: DISABLE

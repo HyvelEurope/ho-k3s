@@ -10,3 +10,4 @@ resources:
   - cron-ipu.yaml
   - secret-ipu.yaml
   - route-app.yaml 
+  - rule-mtls.yaml 
