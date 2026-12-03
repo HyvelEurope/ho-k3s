@@ -13,7 +13,6 @@ spec:
       sectionName: https-hyvel-wildcard
   hostnames:
     - origin.hyvel.eu
-    - core.hyvel.eu
     - account.hyvel.eu
   rules:
     - filters:
@@ -43,7 +42,7 @@ spec:
     - matches:
         - path:
             type: PathPrefix
-            value: /api/v1/users
+            value: /api/v1/users/
       filters:
         - type: ResponseHeaderModifier
           responseHeaderModifier:
@@ -81,7 +80,7 @@ spec:
     - matches:
         - path:
             type: PathPrefix
-            value: /auth/user
+            value: /auth/user/
       filters:
         - type: ResponseHeaderModifier
           responseHeaderModifier:

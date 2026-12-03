@@ -28,25 +28,6 @@ spec:
                   tls_maximum_protocol_version: TLSv1_2
                 alpn_protocols:
                   - h2
-    - applyTo: FILTER_CHAIN
-      match:
-        listener:
-          portNumber: 443
-          filterChain:
-            sni: core.hyvel.eu
-      patch:
-        operation: MERGE
-        value:
-          transport_socket:
-            name: envoy.transport_sockets.tls
-            typed_config:
-              "@type": type.googleapis.com/envoy.extensions.transport_sockets.tls.v3.DownstreamTlsContext
-              common_tls_context:
-                tls_params:
-                  tls_minimum_protocol_version: TLSv1_2
-                  tls_maximum_protocol_version: TLSv1_2
-                alpn_protocols:
-                  - h2
 
 ---
 apiVersion: networking.istio.io/v1alpha3
