@@ -56,7 +56,11 @@ spec:
   hostnames:
     - cache.hyvel.eu
   rules:
-    - filters:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /api/v2/
+      filters:
         - type: ResponseHeaderModifier
           responseHeaderModifier:
             add:
