@@ -38,9 +38,9 @@ spec:
   values:
     global:
       istioNamespace: istio
-      pilot:
-        env:
-          PILOT_ENABLE_MULTIPLE_CUSTOM_AUTHZ_PROVIDERS: "true"
+    pilot:
+      env:
+        PILOT_ENABLE_MULTIPLE_CUSTOM_AUTHZ_PROVIDERS: "true"
     meshConfig:
       extensionProviders:
         - name: authelia
