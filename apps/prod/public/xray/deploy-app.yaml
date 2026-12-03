@@ -27,7 +27,10 @@ spec:
         - name: app
           secret:
             secretName: app
-        - name: xray-certificate
+        - name: xray-apex-certificate
+          secret:
+            secretName: apex-hyvel-certificate-secret
+        - name: xray-wildcard-certificate
           secret:
             secretName: wildcard-hyvel-certificate-secret
       containers:
@@ -45,8 +48,11 @@ spec:
               mountPath: "/etc/xray/config.json"
               subPath: config.json
               readOnly: true
-            - name: xray-certificate
-              mountPath: "/etc/certs/"
+            - name: xray-apex-certificate
+              mountPath: "/etc/certs/apex"
+              readOnly: true
+            - name: xray-wildcard-certificate
+              mountPath: "/etc/certs/wildcard"
               readOnly: true
 
           startupProbe:
