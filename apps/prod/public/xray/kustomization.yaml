@@ -8,3 +8,4 @@ resources:
   - ingress-app.yaml
   - secret-app.yaml
   - route-app.yaml
+  - rule-tls.yaml 

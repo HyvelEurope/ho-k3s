@@ -1,0 +1,14 @@
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata:
+  name: app-tls-skip-verify
+  namespace: xray
+spec:
+  host: app.xray.svc.cluster.local
+  trafficPolicy:
+    portLevelSettings:
+      - port:
+          number: 8000
+        tls:
+          mode: SIMPLE
+          insecureSkipVerify: true
