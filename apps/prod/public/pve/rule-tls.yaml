@@ -1,0 +1,14 @@
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata:
+  name: app-tls-skip-verify
+  namespace: pve
+spec:
+  host: pve.ho.hyvel.eu
+  trafficPolicy:
+    portLevelSettings:
+      - port:
+          number: 8006
+        tls:
+          mode: SIMPLE
+          insecureSkipVerify: true

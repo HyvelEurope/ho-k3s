@@ -6,4 +6,5 @@ resources:
   - ingress-app.yaml
   - service-app.yaml
   - se-app.yaml
-  - route-app.yaml 
+  - route-app.yaml
+  - rule-tls.yaml
