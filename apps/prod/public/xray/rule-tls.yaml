@@ -9,6 +9,9 @@ spec:
     portLevelSettings:
       - port:
           number: 8000
+        connectionPool:
+          http:
+            h2UpgradePolicy: UPGRADE
         tls:
           mode: SIMPLE
           insecureSkipVerify: true
