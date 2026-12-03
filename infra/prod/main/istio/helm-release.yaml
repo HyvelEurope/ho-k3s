@@ -41,6 +41,7 @@ spec:
     pilot:
       env:
         PILOT_ENABLE_MULTIPLE_CUSTOM_AUTHZ_PROVIDERS: "true"
+        PILOT_ENABLE_QUIC_LISTENERS: "true"
     meshConfig:
       extensionProviders:
         - name: authelia
