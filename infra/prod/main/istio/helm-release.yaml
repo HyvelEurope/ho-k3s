@@ -38,6 +38,9 @@ spec:
   values:
     global:
       istioNamespace: istio
+      pilot:
+        env:
+          PILOT_ENABLE_MULTIPLE_CUSTOM_AUTHZ_PROVIDERS: "true"
     meshConfig:
       extensionProviders:
         - name: authelia
@@ -52,10 +55,10 @@ spec:
               - authorization
               - proxy-authorization
             headersToUpstreamOnAllow:
-              - 'remote-*'
-              - 'authelia-*'
+              - "remote-*"
+              - "authelia-*"
             includeAdditionalHeadersInCheck:
-              X-Forwarded-Proto: '%REQ(:SCHEME)%'
+              X-Forwarded-Proto: "%REQ(:SCHEME)%"
             headersToDownstreamOnDeny:
               - set-cookie
             headersToDownstreamOnAllow:
@@ -65,14 +68,14 @@ spec:
             service: app.anubis.svc.cluster.local
             port: 80
             includeAdditionalHeadersInCheck:
-              X-Forwarded-Proto: '%REQ(:SCHEME)%'
-              X-Forwarded-Host: '%REQ(:AUTHORITY)%'
-              X-Original-Uri: '%REQ(:PATH)%'
-              X-Real-IP: '%DOWNSTREAM_REMOTE_ADDRESS_WITHOUT_PORT%'
+              X-Forwarded-Proto: "%REQ(:SCHEME)%"
+              X-Forwarded-Host: "%REQ(:AUTHORITY)%"
+              X-Original-Uri: "%REQ(:PATH)%"
+              X-Real-IP: "%DOWNSTREAM_REMOTE_ADDRESS_WITHOUT_PORT%"
             includeRequestHeadersInCheck:
               - cookie
               - user-agent
-              - accept 
+              - accept
               - accept-language
               - accept-encoding
               - upgrade-insecure-requests
@@ -96,7 +99,7 @@ spec:
               - x-http-version
               - baggage
               - git-protocol
-              - cf-worker 
+              - cf-worker
             headersToDownstreamOnAllow:
               - set-cookie
             headersToDownstreamOnDeny:
