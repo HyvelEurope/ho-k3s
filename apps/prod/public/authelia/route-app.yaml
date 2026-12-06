@@ -33,7 +33,7 @@ spec:
   rules:
     - backendRefs:
         - name: app
-          port: 7702
+          port: 80
       filters:
         - type: ResponseHeaderModifier
           responseHeaderModifier:
