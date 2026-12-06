@@ -5,10 +5,10 @@ metadata:
   namespace: scanjs
 spec:
   hosts:
-    - "192.168.0.51"
-  location: MESH_EXTERNAL 
+    - y-int.ho.internal
+  location: MESH_EXTERNAL
   ports:
     - number: 8080
-      name: http
-      protocol: HTTP
-  resolution: NONE
+      name: https
+      protocol: HTTPS
+  resolution: DNS
