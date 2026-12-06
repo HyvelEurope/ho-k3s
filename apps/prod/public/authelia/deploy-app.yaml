@@ -42,7 +42,7 @@ spec:
           startupProbe:
             httpGet:
               path: /api/health
-              port: 7702
+              port: 80
               scheme: HTTP
             periodSeconds: 10
             timeoutSeconds: 5
@@ -51,7 +51,7 @@ spec:
           livenessProbe:
             httpGet:
               path: /api/health
-              port: 7702
+              port: 80
               scheme: HTTP
             periodSeconds: 10
             timeoutSeconds: 5
@@ -60,7 +60,7 @@ spec:
           readinessProbe:
             httpGet:
               path: /api/health
-              port: 7702
+              port: 80
               scheme: HTTP
             periodSeconds: 10
             timeoutSeconds: 5
