@@ -7,11 +7,10 @@ resources:
   - deploy-app.yaml
   - deploy-cache.yaml
   - deploy-db.yaml
-  - ingress-app.yaml
   - pvc-db.yaml
   - secret-app.yaml
   - secret-db.yaml
   - service-app.yaml
   - service-db.yaml
   - pvc-cache.yaml
-  - route-app.yaml 
+  - route-app.yaml

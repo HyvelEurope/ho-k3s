@@ -6,11 +6,10 @@ resources:
   - backup-schedule-app.yaml
   - deploy-app.yaml
   - deploy-db.yaml
-  - ingress-app.yaml
   - pvc-app.yaml
   - pvc-db.yaml
   - secret-app.yaml
   - secret-db.yaml
   - service-app.yaml
   - service-db.yaml
-  - route-app.yaml 
+  - route-app.yaml
