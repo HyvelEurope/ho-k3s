@@ -15,4 +15,4 @@ spec:
     - "*.ho.hyvel.eu"
   secretTemplate:
     annotations:
-      replicator.v1.mittwald.de/replicate-to: "traefik,pve,qbt,ts,lldap,scanjs,istio"
+      replicator.v1.mittwald.de/replicate-to: "pve,qbt,ts,lldap,scanjs,istio"
