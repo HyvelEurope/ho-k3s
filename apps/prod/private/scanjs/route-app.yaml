@@ -32,7 +32,9 @@ spec:
     - scan.ho.hyvel.eu
   rules:
     - backendRefs:
-        - name: app
+        - group: networking.istio.io
+          kind: Hostname
+          name: 192.168.0.51
           port: 8080
       filters:
         - type: ResponseHeaderModifier

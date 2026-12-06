@@ -3,5 +3,5 @@ kind: Kustomization
 
 resources:
   - namespace.yaml
-  - service-app.yaml
+  - se-app.yaml
   - route-app.yaml

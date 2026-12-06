@@ -1,0 +1,14 @@
+apiVersion: networking.istio.io/v1
+kind: ServiceEntry
+metadata:
+  name: app
+  namespace: scanjs
+spec:
+  hosts:
+    - 192.168.0.51
+  location: MESH_EXTERNAL 
+  ports:
+    - number: 8080
+      name: http
+      protocol: HTTP
+  resolution: NONE
