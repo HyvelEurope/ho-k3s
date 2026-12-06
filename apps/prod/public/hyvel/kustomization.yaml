@@ -7,6 +7,5 @@ resources:
   - secret-app.yaml
   - deploy-app.yaml
   - service-app.yaml
-  - ingress-app.yaml
   - secret-xsubs.yaml
-  - route-app.yaml 
+  - route-app.yaml

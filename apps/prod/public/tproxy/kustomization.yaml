@@ -6,8 +6,7 @@ resources:
   - secret-app.yaml
   - deploy-app.yaml
   - service-app.yaml
-  - ingress-app.yaml
   - cron-ipu.yaml
   - secret-ipu.yaml
-  - route-app.yaml 
-  - rule-mtls.yaml 
+  - route-app.yaml
+  - rule-mtls.yaml

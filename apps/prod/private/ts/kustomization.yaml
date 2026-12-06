@@ -7,5 +7,4 @@ resources:
   - pvc-app.yaml
   - deploy-app.yaml
   - service-app.yaml
-  - ingress-app.yaml
-  - route-app.yaml 
+  - route-app.yaml
