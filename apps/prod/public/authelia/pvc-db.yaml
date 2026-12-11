@@ -10,3 +10,17 @@ spec:
   resources:
     requests:
       storage: 3Gi
+
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: authelia-db
+  namespace: authelia
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: proxmox-data-sc-0
+  resources:
+    requests:
+      storage: 1Gi

@@ -10,3 +10,18 @@ spec:
   resources:
     requests:
       storage: 3Gi
+
+---
+
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: db
+  namespace: immich
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: proxmox-data-sc-0
+  resources:
+    requests:
+      storage: 1Gi
