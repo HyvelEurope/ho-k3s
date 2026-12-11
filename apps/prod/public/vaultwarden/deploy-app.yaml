@@ -24,7 +24,7 @@ spec:
       volumes:
         - name: data
           persistentVolumeClaim:
-            claimName: vaultwarden-app-pvc
+            claimName: config
       containers:
         - name: vw
           image: vaultwarden/server:1.37.5-alpine

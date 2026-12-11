@@ -28,7 +28,7 @@ spec:
       volumes:
         - name: db
           persistentVolumeClaim:
-            claimName: db
+            claimName: authelia-db
       containers:
         - name: postgres
           image: postgres:19.0-alpine

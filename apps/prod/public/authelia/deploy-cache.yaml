@@ -24,7 +24,7 @@ spec:
       volumes:
         - name: cache
           persistentVolumeClaim:
-            claimName: cache
+            claimName: authelia-cache
       containers:
         - name: valkey
           image: valkey/valkey:9.2.1-alpine

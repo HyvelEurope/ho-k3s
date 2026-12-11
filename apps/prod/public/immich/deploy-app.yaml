@@ -27,7 +27,7 @@ spec:
             claimName: immich-userdata-pvc
         - name: config
           persistentVolumeClaim:
-            claimName: immich-config-pvc
+            claimName: config
       containers:
         - name: immich
           image: ghcr.io/imagegenius/immich:3.4.2-noml
