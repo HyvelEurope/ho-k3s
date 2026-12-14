@@ -1,13 +1,13 @@
 apiVersion: networking.istio.io/v1alpha3
 kind: EnvoyFilter
 metadata:
-  name: main-gw-xray-tls12-h2
+  name: xray-tls12-h2
   namespace: istio
 spec:
   targetRefs:
     - group: gateway.networking.k8s.io
       kind: Gateway
-      name: main
+      name: public
   configPatches:
     - applyTo: FILTER_CHAIN
       match:
@@ -33,13 +33,16 @@ spec:
 apiVersion: networking.istio.io/v1alpha3
 kind: EnvoyFilter
 metadata:
-  name: main-gw-hide-software
+  name: gw-hide-software
   namespace: istio
 spec:
   targetRefs:
     - group: gateway.networking.k8s.io
       kind: Gateway
-      name: main
+      name: public
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: private
   configPatches:
     - applyTo: NETWORK_FILTER
       match:
@@ -92,7 +95,7 @@ spec:
   targetRefs:
     - group: gateway.networking.k8s.io
       kind: Gateway
-      name: main
+      name: public
   configPatches:
     - applyTo: CLUSTER
       match:
@@ -118,13 +121,13 @@ spec:
 apiVersion: networking.istio.io/v1alpha3
 kind: EnvoyFilter
 metadata:
-  name: main-gw-tproxy-tls12-h2
+  name: tproxy-tls12-h2
   namespace: istio
 spec:
   targetRefs:
     - group: gateway.networking.k8s.io
       kind: Gateway
-      name: main
+      name: public
   configPatches:
     - applyTo: FILTER_CHAIN
       match:
@@ -150,13 +153,16 @@ spec:
 apiVersion: networking.istio.io/v1alpha3
 kind: EnvoyFilter
 metadata:
-  name: main-gw-error-ok
+  name: gw-error-ok
   namespace: istio
 spec:
   targetRefs:
     - group: gateway.networking.k8s.io
       kind: Gateway
-      name: main
+      name: public
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: private
   configPatches:
     - applyTo: NETWORK_FILTER
       match:
