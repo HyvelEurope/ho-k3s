@@ -1,0 +1,36 @@
+kind: Gateway
+apiVersion: gateway.networking.k8s.io/v1
+metadata:
+  name: private
+  namespace: istio
+spec:
+  gatewayClassName: istio
+  addresses:
+    - type: IPAddress
+      value: 192.168.200.21
+  listeners:
+    # HTTP
+    - name: http
+      protocol: HTTP
+      port: 80
+      allowedRoutes:
+        namespaces:
+          from: All
+        kinds:
+          - kind: HTTPRoute
+
+    # HTTPS
+    - name: https-ho-hyvel-wildcard
+      protocol: HTTPS
+      port: 443
+      hostname: "*.ho.hyvel.eu"
+      allowedRoutes:
+        namespaces:
+          from: All
+        kinds:
+          - kind: HTTPRoute
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - kind: Secret
+            name: wildcard-ho-hyvel-certificate-secret

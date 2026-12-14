@@ -1,7 +1,7 @@
 kind: Gateway
 apiVersion: gateway.networking.k8s.io/v1
 metadata:
-  name: main
+  name: public
   namespace: istio
 spec:
   gatewayClassName: istio
@@ -20,7 +20,6 @@ spec:
           - kind: HTTPRoute
 
     # HTTPS
-    ## Public
     - name: https-hyvel-apex
       protocol: HTTPS
       port: 443
@@ -53,22 +52,6 @@ spec:
         certificateRefs:
           - kind: Secret
             name: wildcard-hyvel-certificate-secret
-    
-    ## Private
-    - name: https-ho-hyvel-wildcard
-      protocol: HTTPS
-      port: 443
-      hostname: "*.ho.hyvel.eu"
-      allowedRoutes:
-        namespaces:
-          from: All
-        kinds:
-          - kind: HTTPRoute
-      tls:
-        mode: Terminate
-        certificateRefs:
-          - kind: Secret
-            name: wildcard-ho-hyvel-certificate-secret
 
     # TLS
     - name: tls-tproxy
