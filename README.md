@@ -13,7 +13,7 @@ This repository contains the declarative configuration of HyvelOne k3s cluster.
   Connected with OpenWRT router via BGP for a reliable way to get IP pool for LoadBalancer services.
 - [cert-manager](https://github.com/cert-manager/cert-manager) -
   Provides certificates for internal and external services.
-- [Traefik](https://github.com/traefik/traefik) - Ingress (reverse-proxy/LB)
+- [Istio](https://github.com/istio/istio) - Ingress
 
 ### Security
 
@@ -34,7 +34,7 @@ This repository contains the declarative configuration of HyvelOne k3s cluster.
 
 ```mermaid
 flowchart LR
-    subgraph s1["Traefik"]
+    subgraph s1["Istio"]
         n4["forwardAuth Middleware"]
     end
     n1["Authelia"] --> n2["LDAP"]
@@ -58,7 +58,7 @@ flowchart LR
         n16["LB IP Pool"]
     end
     subgraph s3["k3s Cluster"]
-        n11["Traefik Ingress"]
+        n11["Istio Ingress"]
         n12["LB Services"]
         n13["Deployments"]
         n14["Other"]
