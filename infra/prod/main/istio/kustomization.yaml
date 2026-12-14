@@ -6,7 +6,8 @@ resources:
   - https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.6.0/standard-install.yaml
   - helm-repo.yaml
   - helm-release.yaml
-  - gw-main.yaml
+  - gw-private.yaml
+  - gw-public.yaml 
   - filters.yaml
   - policy-anubis.yaml
   - policy-authelia.yaml 
