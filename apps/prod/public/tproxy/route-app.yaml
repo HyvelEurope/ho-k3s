@@ -5,10 +5,10 @@ metadata:
   namespace: tproxy
 spec:
   parentRefs:
-    - name: main
+    - name: public
       namespace: istio
       sectionName: http
-    - name: main
+    - name: public
       namespace: istio
       sectionName: https-hyvel-wildcard
   hostnames:
@@ -32,7 +32,7 @@ metadata:
   namespace: tproxy
 spec:
   parentRefs:
-    - name: main
+    - name: public
       namespace: istio
       sectionName: tls-tproxy
   hostnames:
@@ -50,7 +50,7 @@ metadata:
   namespace: tproxy
 spec:
   parentRefs:
-    - name: main
+    - name: public
       namespace: istio
       sectionName: https-hyvel-wildcard
   hostnames:

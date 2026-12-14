@@ -5,10 +5,10 @@ metadata:
   namespace: xray
 spec:
   parentRefs:
-    - name: main
+    - name: public
       namespace: istio
       sectionName: http
-    - name: main
+    - name: public
       namespace: istio
       sectionName: https-hyvel-wildcard
   hostnames:
@@ -33,7 +33,7 @@ metadata:
   namespace: xray
 spec:
   parentRefs:
-    - name: main
+    - name: public
       namespace: istio
       sectionName: https-hyvel-wildcard
   hostnames:
@@ -71,7 +71,7 @@ metadata:
   namespace: xray
 spec:
   parentRefs:
-    - name: main
+    - name: public
       namespace: istio
       sectionName: https-hyvel-wildcard
   hostnames:

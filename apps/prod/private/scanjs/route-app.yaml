@@ -5,7 +5,7 @@ metadata:
   namespace: scanjs
 spec:
   parentRefs:
-    - name: main
+    - name: private
       namespace: istio
       sectionName: http
   hostnames:
@@ -25,7 +25,7 @@ metadata:
   namespace: scanjs
 spec:
   parentRefs:
-    - name: main
+    - name: private
       namespace: istio
       sectionName: https-ho-hyvel-wildcard
   hostnames:

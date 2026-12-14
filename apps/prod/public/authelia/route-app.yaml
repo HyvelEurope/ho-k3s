@@ -5,7 +5,7 @@ metadata:
   namespace: authelia
 spec:
   parentRefs:
-    - name: main
+    - name: public
       namespace: istio
       sectionName: http
   hostnames:
@@ -25,7 +25,7 @@ metadata:
   namespace: authelia
 spec:
   parentRefs:
-    - name: main
+    - name: public
       namespace: istio
       sectionName: https-hyvel-wildcard
   hostnames:
