@@ -27,7 +27,7 @@ spec:
             claimName: authelia-cache
       containers:
         - name: valkey
-          image: valkey/valkey:9.2.1-alpine
+          image: valkey/valkey:9.2.2-alpine
           volumeMounts:
             - name: cache
               mountPath: "/data"

@@ -23,7 +23,7 @@ spec:
     spec:
       containers:
         - name: lldap
-          image: lldap/lldap:2026-09-22-alpine
+          image: lldap/lldap:2026-12-05-alpine
           envFrom:
             - secretRef:
                 name: app
