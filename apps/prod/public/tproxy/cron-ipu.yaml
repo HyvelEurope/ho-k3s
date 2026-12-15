@@ -29,7 +29,7 @@ spec:
           restartPolicy: Never
           containers:
             - name: updater
-              image: ghcr.io/hyveleurope/sops-git:1.0.0
+              image: ghcr.io/hyveleurope/sops-git:1.0.1
               args:
                 - /home/app/ipu.sh
               volumeMounts:

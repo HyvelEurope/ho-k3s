@@ -1,17 +1,15 @@
-ARG ALPINE_VERSION="3.24"
+ARG ALPINE_VERSION="3.25"
 
 FROM alpine:${ALPINE_VERSION} AS build
 
-RUN apk add --no-cache sops upx && upx --best --lzma /usr/bin/sops
+RUN apk add --no-cache sops upx git && \
+    upx --best --lzma /usr/bin/sops && \
+    apk del upx apk-tools && \
+    adduser -D app -u 40105 && \
+    rm -rf /lib/apk /etc/apk /var/cache/apk
 
-FROM alpine:${ALPINE_VERSION} AS runtime
-
-RUN apk add --no-cache \
-    git && \
-    rm -rf /var/cache/apk/* && \
-    adduser -D app -u 40105
-
-COPY --from=build /usr/bin/sops /usr/bin/sops
+FROM scratch
+COPY --from=build / /
 
 WORKDIR /home/app
 USER app
