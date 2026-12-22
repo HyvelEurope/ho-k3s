@@ -29,7 +29,7 @@ spec:
             secretName: app-config
       containers:
         - name: anubis
-          image: ghcr.io/techarohq/anubis:v1.29.0
+          image: ghcr.io/techarohq/anubis:v1.29.1
           envFrom:
             - secretRef:
                 name: app-envs

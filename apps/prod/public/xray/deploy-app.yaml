@@ -35,7 +35,7 @@ spec:
             secretName: wildcard-hyvel-certificate-secret
       containers:
         - name: xray
-          image: ghcr.io/xtls/xray-core:26.11.9
+          image: ghcr.io/xtls/xray-core:26.12.22
           args:
             - run
             - -c

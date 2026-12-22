@@ -30,7 +30,7 @@ spec:
             claimName: config
       containers:
         - name: immich
-          image: ghcr.io/imagegenius/immich:3.4.2-noml
+          image: ghcr.io/imagegenius/immich:4.0.1-noml
           envFrom:
             - secretRef:
                 name: app
